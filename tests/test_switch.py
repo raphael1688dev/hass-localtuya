@@ -56,4 +56,4 @@ async def test_device_info_sw_version_is_string(version, expected):
     device = await init(config, SWITCH_DOMAIN, LocalTuyaSwitch)
     entity_sw1, *_ = get_entites(device)
 
-    assert entity_sw1.device_info["sw_version"] == expected
+    assert entity_sw1.device_info.sw_version == expected
