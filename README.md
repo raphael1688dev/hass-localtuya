@@ -11,10 +11,12 @@ This is a modified fork of [hass-localtuya](https://github.com/xZetsubou/hass-lo
 
 ## Differences from the original
 
-- **Home Assistant 2026.11 compatibility**: follows the 2026.11 rules, including the ones Home Assistant only tolerates for custom integrations, and is ready for the device registry change in 2026.12.
-- **Fixes from upstream pull requests** that the original hasn't merged yet:
+- **Home Assistant 2026.11 compatibility**: follows the 2026.11 rules, including the ones Home Assistant only tolerates for custom integrations, and is ready for the device registry changes in 2026.12.
+- **Fixes from upstream pull requests** that the original hasn't released yet:
   - number entities with scaling no longer get scaled again on every read;
-  - the device registry always gets the protocol version as text.
+  - the device registry always gets the protocol version as text;
+  - commands to protocol 3.5 devices no longer time out after a heartbeat;
+  - on a protocol 3.3 Zigbee gateway, a sub-device that can't be reached (no power, dead battery) no longer leaves the sub-devices after it without state.
 - **Thread safety**: state updates and shutdown run on Home Assistant's event loop instead of worker threads.
 - **Optional DP_QUERY refresh**, per device, for devices whose state stays stale because they ignore the periodic status request.
 - **More auto-configure entities**:
