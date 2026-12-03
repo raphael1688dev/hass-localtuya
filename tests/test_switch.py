@@ -3,7 +3,6 @@
 from . import *
 from homeassistant.const import EntityCategory
 from homeassistant.helpers import device_registry as dr
-from homeassistant.helpers.typing import UNDEFINED
 from custom_components.localtuya.switch import LocalTuyaSwitch, DOMAIN as SWITCH_DOMAIN
 
 CONFIG = {
@@ -89,7 +88,8 @@ async def test_subdevice_device_info(monkeypatch, gateway_id):
     device_info = switch.device_info
 
     if gateway_id is None:
-        assert device_info.via_device_id is UNDEFINED
+        # Unset, i.e. the default (helpers.typing.UNDEFINED is deprecated in 2026.12).
+        assert device_info.via_device_id is dr.DeviceInfo().via_device_id
     else:
         assert device_info.via_device_id == gateway_id
     get_registry.assert_called_once_with(switch.hass)
