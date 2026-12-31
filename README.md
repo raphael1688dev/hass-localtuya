@@ -11,7 +11,7 @@ This is a modified fork of [hass-localtuya](https://github.com/xZetsubou/hass-lo
 
 ## Differences from the original
 
-- **Home Assistant 2026.11 compatibility**: follows the 2026.11 rules, including the ones Home Assistant only tolerates for custom integrations, and is ready for the device registry changes in 2026.12.
+- **Home Assistant 2026.11 compatibility**: follows the 2026.11 rules, including the ones Home Assistant only tolerates for custom integrations, and is ready for the device registry changes in 2026.12 and the constants deprecated in 2027.1.
 - **Fixes from upstream pull requests** that the original hasn't released yet:
   - number entities with scaling no longer get scaled again on every read;
   - the device registry always gets the protocol version as text;
