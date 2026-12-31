@@ -10,15 +10,11 @@ from dataclasses import dataclass
 from functools import partial
 from homeassistant.helpers import selector
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_COLOR_TEMP_KELVIN,
-    ATTR_EFFECT,
-    ATTR_HS_COLOR,
-    ATTR_WHITE,
     ColorMode,
     DOMAIN,
     LightEntity,
     LightEntityFeature,
+    LightServiceArgument,
 )
 from homeassistant.const import CONF_BRIGHTNESS, CONF_COLOR_TEMP, CONF_SCENE
 
@@ -546,8 +542,10 @@ class LocalTuyaLight(LocalTuyaEntity, LightEntity):
         color_modes = self.supported_color_modes
         brightness = None
         color_mode = None
-        if ATTR_EFFECT in kwargs and (features & LightEntityFeature.EFFECT):
-            effect = kwargs[ATTR_EFFECT]
+        if LightServiceArgument.EFFECT in kwargs and (
+            features & LightEntityFeature.EFFECT
+        ):
+            effect = kwargs[LightServiceArgument.EFFECT]
             scene = self._scenes.to_tuya(effect)
             if scene is not None:
                 if scene.startswith(self._modes.scene) or scene in (
@@ -563,13 +561,13 @@ class LocalTuyaLight(LocalTuyaEntity, LightEntity):
             elif effect == SCENE_MUSIC:
                 color_mode = self._modes.music
 
-        if ATTR_BRIGHTNESS in kwargs and (
+        if LightServiceArgument.BRIGHTNESS in kwargs and (
             ColorMode.BRIGHTNESS in color_modes
             or self.has_config(CONF_BRIGHTNESS)
             or self.has_config(CONF_COLOR)
         ):
             brightness = map_range(
-                int(kwargs[ATTR_BRIGHTNESS]),
+                int(kwargs[LightServiceArgument.BRIGHTNESS]),
                 0,
                 255,
                 self._lower_brightness,
@@ -586,10 +584,10 @@ class LocalTuyaLight(LocalTuyaEntity, LightEntity):
                 states[self._config.get(CONF_BRIGHTNESS)] = brightness
                 color_mode = self._modes.white
 
-        if ATTR_HS_COLOR in kwargs and ColorMode.HS in color_modes:
+        if LightServiceArgument.HS_COLOR in kwargs and ColorMode.HS in color_modes:
             if brightness is None:
                 brightness = self._brightness
-            hs = kwargs[ATTR_HS_COLOR]
+            hs = kwargs[LightServiceArgument.HS_COLOR]
             if hs[1] == 0 and self.has_config(CONF_BRIGHTNESS):
                 states[self._config.get(CONF_BRIGHTNESS)] = brightness
                 color_mode = self._modes.white
@@ -597,12 +595,15 @@ class LocalTuyaLight(LocalTuyaEntity, LightEntity):
                 states[self._config.get(CONF_COLOR)] = self.__to_color(hs, brightness)
                 color_mode = self._modes.color
 
-        if ATTR_COLOR_TEMP_KELVIN in kwargs and ColorMode.COLOR_TEMP in color_modes:
+        if (
+            LightServiceArgument.COLOR_TEMP_KELVIN in kwargs
+            and ColorMode.COLOR_TEMP in color_modes
+        ):
             if brightness is None:
                 brightness = self._brightness
 
             color_temp = map_range(
-                int(kwargs[ATTR_COLOR_TEMP_KELVIN]),
+                int(kwargs[LightServiceArgument.COLOR_TEMP_KELVIN]),
                 self.min_color_temp_kelvin,
                 self.max_color_temp_kelvin,
                 self._lower_brightness,
@@ -614,7 +615,7 @@ class LocalTuyaLight(LocalTuyaEntity, LightEntity):
             states[self._config.get(CONF_BRIGHTNESS)] = brightness
             states[self._config.get(CONF_COLOR_TEMP)] = color_temp
 
-        if ATTR_WHITE in kwargs and ColorMode.WHITE in color_modes:
+        if LightServiceArgument.WHITE in kwargs and ColorMode.WHITE in color_modes:
             if brightness is None:
                 brightness = self._brightness
             color_mode = self._modes.white

@@ -11,16 +11,10 @@ from .config_flow import col_to_select
 
 import voluptuous as vol
 from homeassistant.components.remote import (
-    ATTR_ACTIVITY,
-    ATTR_COMMAND,
-    ATTR_COMMAND_TYPE,
-    ATTR_NUM_REPEATS,
-    ATTR_DELAY_SECS,
-    ATTR_DEVICE,
-    ATTR_TIMEOUT,
     DOMAIN,
     RemoteEntity,
     RemoteEntityFeature,
+    RemoteServiceArgument,
 )
 from homeassistant.components import persistent_notification
 from homeassistant.const import STATE_OFF
@@ -189,10 +183,10 @@ class LocalTuyaRemote(LocalTuyaEntity, RemoteEntity):
             raise ServiceValidationError(f"Remote {self.entity_id} is turned off")
 
         commands = command
-        device = kwargs.get(ATTR_DEVICE)
+        device = kwargs.get(RemoteServiceArgument.DEVICE)
 
-        repeats: int = kwargs.get(ATTR_NUM_REPEATS)
-        repeats_delay: float = kwargs.get(ATTR_DELAY_SECS)
+        repeats: int = kwargs.get(RemoteServiceArgument.NUM_REPEATS)
+        repeats_delay: float = kwargs.get(RemoteServiceArgument.DELAY_SECS)
 
         for req in [device, commands]:
             if not req:
@@ -221,13 +215,13 @@ class LocalTuyaRemote(LocalTuyaEntity, RemoteEntity):
         if not self._attr_is_on:
             raise ServiceValidationError(f"Remote {self.entity_id} is turned off")
 
-        now, timeout = 0, kwargs.get(ATTR_TIMEOUT, 30)
+        now, timeout = 0, kwargs.get(RemoteServiceArgument.TIMEOUT, 30)
 
-        device = kwargs.get(ATTR_DEVICE)
-        commands = kwargs.get(ATTR_COMMAND)
+        device = kwargs.get(RemoteServiceArgument.DEVICE)
+        commands = kwargs.get(RemoteServiceArgument.COMMAND)
 
-        is_rf = kwargs.get(ATTR_COMMAND_TYPE) == "rf"
-        # command_type = kwargs.get(ATTR_COMMAND_TYPE)
+        is_rf = kwargs.get(RemoteServiceArgument.COMMAND_TYPE) == "rf"
+        # command_type = kwargs.get(RemoteServiceArgument.COMMAND_TYPE)
         for req in [device, commands]:
             if not req:
                 raise ServiceValidationError("Missing required fields")
@@ -269,8 +263,8 @@ class LocalTuyaRemote(LocalTuyaEntity, RemoteEntity):
 
     async def async_delete_command(self, **kwargs: Any) -> None:
         """Delete commands from the database."""
-        device = kwargs.get(ATTR_DEVICE)
-        commands = kwargs.get(ATTR_COMMAND)
+        device = kwargs.get(RemoteServiceArgument.DEVICE)
+        commands = kwargs.get(RemoteServiceArgument.COMMAND)
 
         for req in [device, commands]:
             if not req:
@@ -389,7 +383,7 @@ class LocalTuyaRemote(LocalTuyaEntity, RemoteEntity):
         if device_unqiue_id not in codes:
             codes[device_unqiue_id] = {}
 
-        # device_data = {command: {ATTR_COMMAND: code, ATTR_COMMAND_TYPE: command_type}}
+        # device_data = {command: {"command": code, "command_type": command_type}}
         device_data = {command: code}
 
         if device in codes[device_unqiue_id]:

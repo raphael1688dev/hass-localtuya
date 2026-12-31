@@ -7,10 +7,10 @@ from functools import partial
 
 import voluptuous as vol
 from homeassistant.components.cover import (
-    ATTR_POSITION,
     DOMAIN,
     CoverEntityFeature,
     CoverEntity,
+    CoverServiceArgument,
     DEVICE_CLASSES_SCHEMA,
 )
 from homeassistant.const import CONF_DEVICE_CLASS
@@ -167,9 +167,9 @@ class LocalTuyaCover(LocalTuyaEntity, CoverEntity):
         if self._current_state != STATE_STOPPED:
             await self.async_stop_cover()
 
-        self.debug("Setting cover position: %r", kwargs[ATTR_POSITION])
+        self.debug("Setting cover position: %r", kwargs[CoverServiceArgument.POSITION])
         if self._config[CONF_POSITIONING_MODE] == MODE_TIME_BASED:
-            newpos = float(kwargs[ATTR_POSITION])
+            newpos = float(kwargs[CoverServiceArgument.POSITION])
 
             currpos = self.current_cover_position
             posdiff = abs(newpos - currpos)
@@ -185,7 +185,7 @@ class LocalTuyaCover(LocalTuyaEntity, CoverEntity):
             self.debug("Done")
 
         elif self._config[CONF_POSITIONING_MODE] == MODE_SET_POSITION:
-            converted_position = int(kwargs[ATTR_POSITION])
+            converted_position = int(kwargs[CoverServiceArgument.POSITION])
             if self._position_inverted:
                 converted_position = 100 - converted_position
             if 0 <= converted_position <= 100 and self.has_config(CONF_SET_POSITION_DP):
@@ -194,7 +194,7 @@ class LocalTuyaCover(LocalTuyaEntity, CoverEntity):
                 )
             # Give it a moment, to make sure hass updated current pos.
             await asyncio.sleep(0.1)
-            self.update_state(STATE_SET_CMD, int(kwargs[ATTR_POSITION]))
+            self.update_state(STATE_SET_CMD, int(kwargs[CoverServiceArgument.POSITION]))
 
     async def async_stop_after_timeout(self, delay_sec):
         """Stop the cover if timeout (max movement span) occurred."""

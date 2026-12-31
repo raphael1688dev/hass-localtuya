@@ -197,6 +197,8 @@ CONF_HUMIDIFIER_SET_HUMIDITY_DP = "humidifier_set_humidity_dp"
 CONF_HUMIDIFIER_CURRENT_HUMIDITY_DP = "humidifier_current_humidity_dp"
 CONF_HUMIDIFIER_MODE_DP = "humidifier_mode_dp"
 CONF_HUMIDIFIER_AVAILABLE_MODES = "humidifier_available_modes"
+CONF_MIN_HUMIDITY = "min_humidity"
+CONF_MAX_HUMIDITY = "max_humidity"
 
 # Water Heater
 CONF_TARGET_TEMPERATURE_LOW_DP = "target_temperature_low_dp"

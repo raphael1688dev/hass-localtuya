@@ -11,8 +11,6 @@ from homeassistant.components.climate import (
     HVACAction,
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_TEMP,
-    ATTR_MAX_TEMP,
-    ATTR_MIN_TEMP,
 )
 from homeassistant.const import CONF_TEMPERATURE_UNIT
 

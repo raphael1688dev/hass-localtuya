@@ -16,8 +16,6 @@ from homeassistant.components.humidifier import (
     HumidifierEntityFeature,
 )
 from homeassistant.components.humidifier.const import (
-    ATTR_MAX_HUMIDITY,
-    ATTR_MIN_HUMIDITY,
     DEFAULT_MAX_HUMIDITY,
     DEFAULT_MIN_HUMIDITY,
 )
@@ -27,6 +25,8 @@ from .const import (
     CONF_HUMIDIFIER_CURRENT_HUMIDITY_DP,
     CONF_HUMIDIFIER_MODE_DP,
     CONF_HUMIDIFIER_AVAILABLE_MODES,
+    CONF_MAX_HUMIDITY,
+    CONF_MIN_HUMIDITY,
     DictSelector,
 )
 
@@ -44,8 +44,8 @@ def flow_schema(dps):
             dps, is_dps=True
         ),
         vol.Optional(CONF_HUMIDIFIER_MODE_DP): col_to_select(dps, is_dps=True),
-        vol.Required(ATTR_MIN_HUMIDITY, default=DEFAULT_MIN_HUMIDITY): int,
-        vol.Required(ATTR_MAX_HUMIDITY, default=DEFAULT_MAX_HUMIDITY): int,
+        vol.Required(CONF_MIN_HUMIDITY, default=DEFAULT_MIN_HUMIDITY): int,
+        vol.Required(CONF_MAX_HUMIDITY, default=DEFAULT_MAX_HUMIDITY): int,
         vol.Optional(CONF_HUMIDIFIER_AVAILABLE_MODES, default={}): ObjectSelector(),
         vol.Optional(CONF_DEVICE_CLASS): DEVICE_CLASSES_SCHEMA,
     }
@@ -83,10 +83,10 @@ class LocalTuyaHumidifier(LocalTuyaEntity, HumidifierEntity):
         self._available_modes = DictSelector(modes)
 
         self._attr_min_humidity = self._config.get(
-            ATTR_MIN_HUMIDITY, DEFAULT_MIN_HUMIDITY
+            CONF_MIN_HUMIDITY, DEFAULT_MIN_HUMIDITY
         )
         self._attr_max_humidity = self._config.get(
-            ATTR_MAX_HUMIDITY, DEFAULT_MAX_HUMIDITY
+            CONF_MAX_HUMIDITY, DEFAULT_MAX_HUMIDITY
         )
 
     @property
