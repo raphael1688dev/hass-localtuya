@@ -16,12 +16,16 @@ This is a modified fork of [hass-localtuya](https://github.com/xZetsubou/hass-lo
   - number entities with scaling no longer get scaled again on every read;
   - the device registry always gets the protocol version as text;
   - commands to protocol 3.5 devices no longer time out after a heartbeat;
-  - on a protocol 3.3 Zigbee gateway, a sub-device that can't be reached (no power, dead battery) no longer leaves the sub-devices after it without state.
+  - on a protocol 3.3 Zigbee gateway, a sub-device that can't be reached (no power, dead battery) no longer leaves the sub-devices after it without state;
+  - commands carry the current time in the field devices expect it in.
 - **Thread safety**: state updates and shutdown run on Home Assistant's event loop instead of worker threads.
 - **Optional DP_QUERY refresh**, per device, for devices whose state stays stale because they ignore the periodic status request.
 - **More auto-configure entities**:
   - presence sensors (`hps`): distance and illuminance sensors, hold time, delay, sensitivity and indicator;
   - sockets (`cz`/`pc`) with a night light: the night light and its countdown.
+- **Already included from the original's development version**, which it hasn't released yet:
+  - remote unlock with a one-time code for access-control keypads (`mk`);
+  - auto-configure for inline duct fan controllers (`xfj`).
 
 See the [releases](https://github.com/raphael1688dev/hass-localtuya/releases) for the full list of changes.
 
