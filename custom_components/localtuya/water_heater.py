@@ -105,8 +105,6 @@ class LocalTuyaWaterHeater(LocalTuyaEntity, WaterHeaterEntity):
         self._state = None
         self._target_temperature = None
         self._current_temperature = None
-        self._target_temperature_high = None
-        self._target_temperature_low = None
         self._dp_mode = self._config.get(CONF_MODE_DP, None)
 
         self._available_modes = DictSelector(self._config.get(CONF_MODES, {}))
@@ -167,12 +165,12 @@ class LocalTuyaWaterHeater(LocalTuyaEntity, WaterHeaterEntity):
     @property
     def native_target_temperature_high(self) -> float | None:
         """Return the highbound target temperature we try to reach."""
-        return self._target_temperature_high
+        return self._attr_native_target_temperature_high
 
     @property
     def native_target_temperature_low(self) -> float | None:
         """Return the lowbound target temperature we try to reach."""
-        return self._target_temperature_low
+        return self._attr_native_target_temperature_low
 
     async def async_set_temperature(self, **kwargs):
         """Set new target temperature."""
@@ -226,12 +224,12 @@ class LocalTuyaWaterHeater(LocalTuyaEntity, WaterHeaterEntity):
         if (
             target_high := self.dp_value(CONF_TARGET_TEMPERATURE_HIGH_DP)
         ) or target_high is not None:
-            self._target_temperature_high = target_high
+            self._attr_native_target_temperature_high = target_high
 
         if (
             target_low := self.dp_value(CONF_TARGET_TEMPERATURE_LOW_DP)
         ) or target_low is not None:
-            self._target_temperature_low = target_low
+            self._attr_native_target_temperature_low = target_low
 
 
 async_setup_entry = partial(
